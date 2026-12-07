@@ -45,11 +45,12 @@ function runSingleTrial(
     };
 
     /*--------------------------- Experiment specific variables ---------------------------*/
-    var stimName = String(stimDarkLocation) === '3' ? 'three' : 'five';
-    var thisStim = `${stimFolder}${stimName}OffBase2.png`;
+    var stimName = String(stimDarkLocation).startsWith('three') ? 'three' : 'five';
+    var thisStim = `${stimFolder}${stimDarkLocation}.png`;
     var thisMask = `${stimFolder}${stimName}OffBase2_mask.png`;
-    var leftSliderImage = `${stimFolder}dayRoad_short.png`;
-    var rightSliderImage = `${stimFolder}dayRoad_long.png`;
+    var sliderImageSuffix = thisStim.endsWith('Rotate.png') ? '_Rotate' : '';
+    var leftSliderImage = `${stimFolder}dayRoad_short${sliderImageSuffix}.png`;
+    var rightSliderImage = `${stimFolder}dayRoad_long${sliderImageSuffix}.png`;
     var persistent_prompt = `<div style="position: fixed; top: 50px; left: 50%; transform: translateX(-50%); text-align: center;"></div>`;
 
     var displayRandomizedImage = {
