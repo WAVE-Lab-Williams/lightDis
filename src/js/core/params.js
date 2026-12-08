@@ -30,8 +30,8 @@ instead of having to edit the file and do PRs.
 
 var CONFIG_DEFAULTS = {
     number_of_repetitions: 1,
-    dark_locations: ['3', '5'],
-    display_durations: [1000, 1500, 2000, 2500]
+    dark_locations: ['threeOffBase2', 'fiveOffBase2', 'fiveOffRotate', 'threeOffRotate'],
+    display_durations: [500]
 };
 
 // Defining Core Variables that remain constant

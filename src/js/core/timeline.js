@@ -220,10 +220,14 @@ function buildExptDesign(config) {
     /* -------  Set Preload Images for Expt (*preload_expt) -------------- */
     forPreload.push(`${stimFolder}threeOffBase2.png`);
     forPreload.push(`${stimFolder}fiveOffBase2.png`);
+    forPreload.push(`${stimFolder}fiveOffRotate.png`);
+    forPreload.push(`${stimFolder}threeOffRotate.png`);
     forPreload.push(`${stimFolder}threeOffBase2_mask.png`);
     forPreload.push(`${stimFolder}fiveOffBase2_mask.png`);
     forPreload.push(`${stimFolder}dayRoad_short.png`);
     forPreload.push(`${stimFolder}dayRoad_long.png`);
+    forPreload.push(`${stimFolder}dayRoad_short_Rotate.png`);
+    forPreload.push(`${stimFolder}dayRoad_long_Rotate.png`);
 
     return factorial_design;
 }
@@ -298,6 +302,12 @@ async function startExperiment() {
     var config = window.waveClient
         ? await window.waveClient.getConfig()
         : CONFIG_DEFAULTS;
+
+    // Keep this study fixed to the four current stimuli and 500 ms duration.
+    config = Object.assign({}, config, {
+        dark_locations: CONFIG_DEFAULTS.dark_locations.slice(),
+        display_durations: CONFIG_DEFAULTS.display_durations.slice(),
+    });
 
     // Save the exact settings used onto every data row, for the record.
     jsPsych.data.addProperties({ experiment_config: JSON.stringify(config) });
